@@ -83,8 +83,11 @@ def probar_email_config(
 def obtener_configuracion_publica(db: Session = Depends(database.get_db)):
     config = db.query(models.ParametrosAsamblea).first()
     if not config:
-        return {"permitir_registro_publico": True}
-    return {"permitir_registro_publico": config.permitir_registro_publico}
+        return {"permitir_registro_publico": True, "nombre_empresa": "LANDUNI S.A."}
+    return {
+        "permitir_registro_publico": config.permitir_registro_publico,
+        "nombre_empresa": config.nombre_empresa
+    }
 
 
 @router.get("/asamblea", response_model=schemas.ParametrosAsambleaOut)

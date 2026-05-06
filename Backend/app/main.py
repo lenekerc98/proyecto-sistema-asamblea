@@ -52,6 +52,32 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
         content={"detail": exc.errors(), "body": exc.body},
     )
 
+# --- HANDLER PARA ERRORES CRÍTICOS (500) ---
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    db = next(database.get_db())
+    try:
+        client_host = request.client.host if request.client else "N/A"
+        mensaje_log = f"ERROR CRÍTICO 500 en {request.method} {request.url.path}: {str(exc)}"
+        
+        db.add(models.Log(
+            nivel="ERROR",
+            origen="SISTEMA",
+            accion="sys_critical_error",
+            mensaje=mensaje_log[:490],
+            ip_address=client_host
+        ))
+        db.commit()
+    except Exception as e:
+        print(f"Error guardando log crítico: {e}")
+    finally:
+        db.close()
+
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Error interno del servidor. El incidente ha sido registrado."}
+    )
+
 # --- CONFIGURACIÓN DE CORS DINÁMICO ---
 origins_env = os.getenv("ALLOWED_ORIGINS", "*")
 if origins_env == "*":

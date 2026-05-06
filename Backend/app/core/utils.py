@@ -368,37 +368,50 @@ def enviar_correo_general(email_destino: str, asunto: str, cuerpo_html: str, db:
         return False
 
 def enviar_notificacion_asamblea_iniciada(email_destino: str, username: str, nombre_asamblea: str, db: Session):
-    # 1. Obtener configuración de correo
-    config = db.query(models.ParametrosMail).first()
-    if not config or not config.sender_email:
+    # 1. Obtener configuración de correo y de asamblea
+    config_mail = db.query(models.ParametrosMail).first()
+    if not config_mail or not config_mail.sender_email:
         return False
-
+    
+    config_asamblea = db.query(models.ParametrosAsamblea).first()
+    
     # 2. Construir el mensaje
     mensaje = MIMEMultipart("alternative")
-    mensaje["From"] = config.sender_email
+    mensaje["From"] = config_mail.sender_email
     mensaje["To"] = email_destino
-    mensaje["Subject"] = f"Aviso: La {nombre_asamblea} ha iniciado"
+    
+    # Asunto Personalizado
+    asunto = config_asamblea.asunto_inicio_asamblea if config_asamblea and config_asamblea.asunto_inicio_asamblea else f"Aviso: La {nombre_asamblea} ha iniciado"
+    mensaje["Subject"] = asunto
 
-    # Cuerpo del correo
-    html = f"""
-    <html>
-      <body style="font-family: Arial, sans-serif; color: #333;">
-        <div style="max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
-            <h2 style="color: #28a745; text-align: center;">¡La Asamblea ha Iniciado!</h2>
-            <p>Hola <strong>{username}</strong>,</p>
-            <p>Le informamos que la <strong>{nombre_asamblea}</strong> ha iniciado oficialmente.</p>
-            <p>Ya puede ingresar al sistema para participar en los procesos de votación y seguimiento.</p>
-            
-            <div style="text-align: center; margin: 30px 0;">
-                <a href="{os.getenv("FRONTEND_URL", "http://localhost:5173")}" style="background-color: #28a745; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">Ingresar al Sistema</a>
+    # Cuerpo Personalizado o Por Defecto
+    if config_asamblea and config_asamblea.cuerpo_inicio_asamblea:
+        html = config_asamblea.cuerpo_inicio_asamblea
+        # Soporte para etiquetas básicas
+        html = html.replace("[NOMBRE_USUARIO]", username)
+        html = html.replace("[NOMBRE_ASAMBLEA]", nombre_asamblea)
+        html = html.replace("[URL_SISTEMA]", os.getenv("FRONTEND_URL", "http://localhost:5173"))
+    else:
+        # Fallback original
+        html = f"""
+        <html>
+          <body style="font-family: Arial, sans-serif; color: #333;">
+            <div style="max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
+                <h2 style="color: #28a745; text-align: center;">¡La Asamblea ha Iniciado!</h2>
+                <p>Hola <strong>{username}</strong>,</p>
+                <p>Le informamos que la <strong>{nombre_asamblea}</strong> ha iniciado oficialmente.</p>
+                <p>Ya puede ingresar al sistema para participar en los procesos de votación y seguimiento.</p>
+                
+                <div style="text-align: center; margin: 30px 0;">
+                    <a href="{os.getenv("FRONTEND_URL", "http://localhost:5173")}" style="background-color: #28a745; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">Ingresar al Sistema</a>
+                </div>
+                
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+                <p style="font-size: 12px; text-align: center; color: #999;">Sistema de Asamblea 2026</p>
             </div>
-            
-            <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
-            <p style="font-size: 12px; text-align: center; color: #999;">Sistema de Asamblea 2026</p>
-        </div>
-      </body>
-    </html>
-    """
+          </body>
+        </html>
+        """
 
     mensaje.attach(MIMEText(html, "html"))
 
@@ -412,7 +425,7 @@ def enviar_notificacion_asamblea_iniciada(email_destino: str, username: str, nom
                 server.starttls()
 
         server.login(config.sender_email, config.sender_password)
-        server.sendmail(config.sender_email, email_destino, mensaje.as_string())
+        server.sendmail(config_mail.sender_email, email_destino, mensaje.as_string())
         server.quit()
         
         # LOG

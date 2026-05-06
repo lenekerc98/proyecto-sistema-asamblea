@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status, File, UploadFile
 from fastapi.responses import StreamingResponse
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from sqlalchemy import func
 import pandas as pd
 import io
@@ -27,7 +27,10 @@ def listar_accionistas(
     config = db.query(models.ParametrosAsamblea).first()
     periodo = config.periodo_activo if config else "2025"
     
-    query = db.query(models.Accionista).filter(models.Accionista.periodo == periodo)
+    query = db.query(models.Accionista).options(
+        joinedload(models.Accionista.asistencias),
+        joinedload(models.Accionista.representantes).joinedload(models.Representante.tipo)
+    ).filter(models.Accionista.periodo == periodo)
     
     if busqueda:
         query = query.filter(
@@ -50,13 +53,18 @@ def obtener_accionista_por_identificacion(
     config = db.query(models.ParametrosAsamblea).first()
     periodo = config.periodo_activo if config else "2025"
     
-    accionista = db.query(models.Accionista).filter(
+    query = db.query(models.Accionista).options(
+        joinedload(models.Accionista.asistencias),
+        joinedload(models.Accionista.representantes).joinedload(models.Representante.tipo)
+    ).filter(
         models.Accionista.periodo == periodo,
         (
             (models.Accionista.num_doc == identificacion) |
             (models.Accionista.numero_accionista.cast(models.String) == identificacion)
         )
-    ).first()
+    )
+    
+    accionista = query.first()
     
     if not accionista:
         raise HTTPException(status_code=404, detail="Accionista no encontrado")
@@ -71,7 +79,12 @@ def obtener_accionista(
     db: Session = Depends(database.get_db),
     current_user: models.Usuario = Depends(auth.get_current_user)
 ):
-    accionista = db.query(models.Accionista).filter(models.Accionista.id == accionista_id).first()
+    accionista = db.query(models.Accionista).options(
+        joinedload(models.Accionista.asistencias),
+        joinedload(models.Accionista.representantes).joinedload(models.Representante.tipo),
+        joinedload(models.Accionista.relacionados).joinedload(models.PersonaRelacionada.tipo_vinculo_rel)
+    ).filter(models.Accionista.id == accionista_id).first()
+    
     if not accionista:
         raise HTTPException(status_code=404, detail="Accionista no encontrado")
     return accionista
@@ -226,6 +239,40 @@ def registrar_asistencia(
         "mensaje": "Asistencia(s) procesada(s) correctamente",
         "fuera_de_quorum": fuera_de_quorum
     }
+
+@router.put("/asistencia/actualizar-asistente")
+def actualizar_asistente_fisico(
+    datos: schemas.AsistenteFisicoUpdate,
+    db: Session = Depends(database.get_db),
+    current_user: models.Usuario = Depends(auth.get_current_user)
+):
+    config = db.query(models.ParametrosAsamblea).first()
+    periodo = config.periodo_activo if config else "2025"
+    
+    asistencias = db.query(models.Asistencia).filter(
+        models.Asistencia.periodo == periodo,
+        models.Asistencia.asistente_identificacion == datos.old_identificacion
+    ).all()
+    
+    if not asistencias:
+        raise HTTPException(status_code=404, detail="No se encontraron registros de asistencia para esta identificación.")
+        
+    for asis in asistencias:
+        asis.asistente_identificacion = datos.new_identificacion
+        asis.asistente_nombre = datos.new_nombre
+        
+    db.commit()
+    
+    db.add(models.Log(
+        nivel="INFO",
+        origen="SISTEMA",
+        accion="ACTUALIZAR_ASISTENTE",
+        mensaje=f"Se actualizaron {len(asistencias)} registros del asistente {datos.old_identificacion} -> {datos.new_identificacion} ({datos.new_nombre})",
+        usuario_id=current_user.id
+    ))
+    db.commit()
+    
+    return {"mensaje": f"Se actualizaron los datos del asistente en {len(asistencias)} registro(s)."}
 
 # ==========================================
 # ENDPOINT: RESTABLECER ASISTENCIAS GLOBALES
@@ -458,7 +505,7 @@ def eliminar_persona_relacionada(
 @router.get("/consultar-vinculo/{documento}", response_model=List[schemas.AccionistaOut])
 def consultar_vinculo_por_documento(documento: str, db: Session = Depends(database.get_db)):
     """
-    Busca una identificación en:
+    Busca una identificación o NOMBRE en:
     1. Titulares (Accionistas)
     2. Representantes Legales
     3. Personas Relacionadas (Hijos, Herederos, etc.)
@@ -467,22 +514,40 @@ def consultar_vinculo_por_documento(documento: str, db: Session = Depends(databa
     config = db.query(models.ParametrosAsamblea).first()
     periodo = config.periodo_activo if config else "2025"
     
-    # 1. Buscar como titular
-    titulares = db.query(models.Accionista).filter(
+    # Preparamos el patrón de búsqueda para ILIKE
+    search_pattern = f"%{documento}%"
+    
+    # 1. Buscar como titular (Nombre o Documento)
+    titulares = db.query(models.Accionista).options(
+        joinedload(models.Accionista.asistencias),
+        joinedload(models.Accionista.representantes).joinedload(models.Representante.tipo),
+        joinedload(models.Accionista.relacionados).joinedload(models.PersonaRelacionada.tipo_vinculo_rel)
+    ).filter(
         models.Accionista.periodo == periodo,
-        models.Accionista.num_doc == documento
+        (models.Accionista.num_doc.ilike(search_pattern)) | 
+        (models.Accionista.nombre_titular.ilike(search_pattern))
     ).all()
     
-    # 2. Buscar como representante
-    reps = db.query(models.Accionista).join(models.Representante).filter(
+    # 2. Buscar como representante (Nombre o Identificación)
+    reps = db.query(models.Accionista).options(
+        joinedload(models.Accionista.asistencias),
+        joinedload(models.Accionista.representantes).joinedload(models.Representante.tipo),
+        joinedload(models.Accionista.relacionados).joinedload(models.PersonaRelacionada.tipo_vinculo_rel)
+    ).join(models.Representante).filter(
         models.Accionista.periodo == periodo,
-        models.Representante.identificacion == documento
+        (models.Representante.identificacion.ilike(search_pattern)) |
+        (models.Representante.nombre.ilike(search_pattern))
     ).all()
     
-    # 3. Buscar como relacionado
-    relacionados = db.query(models.Accionista).join(models.PersonaRelacionada).filter(
+    # 3. Buscar como relacionado (Nombre o Documento)
+    relacionados = db.query(models.Accionista).options(
+        joinedload(models.Accionista.asistencias),
+        joinedload(models.Accionista.representantes).joinedload(models.Representante.tipo),
+        joinedload(models.Accionista.relacionados).joinedload(models.PersonaRelacionada.tipo_vinculo_rel)
+    ).join(models.PersonaRelacionada).filter(
         models.Accionista.periodo == periodo,
-        models.PersonaRelacionada.num_doc == documento
+        (models.PersonaRelacionada.num_doc.ilike(search_pattern)) |
+        (models.PersonaRelacionada.nombre.ilike(search_pattern))
     ).all()
     
     # Combinar resultados sin duplicados
@@ -490,7 +555,7 @@ def consultar_vinculo_por_documento(documento: str, db: Session = Depends(databa
     resultados = list(resultados_dict.values())
     
     if not resultados:
-        raise HTTPException(status_code=404, detail="No se encontró ningún vínculo con este documento")
+        raise HTTPException(status_code=404, detail="No se encontró ningún vínculo con este criterio")
         
     return resultados
 
@@ -625,8 +690,15 @@ async def importar_accionistas(
         sobrescribir = config.sobrescribir_importacion if config else False
 
         if sobrescribir:
-            # ELIMINAR TODO LO EXISTENTE PARA EL PERIODO (Cascada manejará representantes/asistencias/relacionados)
-            db.query(models.Accionista).filter(models.Accionista.periodo == periodo_actual).delete()
+            # ELIMINAR DEPENDENCIAS PARA EVITAR ERROR DE LLAVE FORÁNEA
+            accionista_ids = db.query(models.Accionista.id).filter(models.Accionista.periodo == periodo_actual).subquery()
+            db.query(models.Voto).filter(models.Voto.accionista_id.in_(accionista_ids)).delete(synchronize_session=False)
+            db.query(models.PersonaRelacionada).filter(models.PersonaRelacionada.accionista_id.in_(accionista_ids)).delete(synchronize_session=False)
+            db.query(models.Representante).filter(models.Representante.accionista_id.in_(accionista_ids)).delete(synchronize_session=False)
+            db.query(models.Asistencia).filter(models.Asistencia.accionista_id.in_(accionista_ids)).delete(synchronize_session=False)
+            
+            # ELIMINAR ACCIONISTAS
+            db.query(models.Accionista).filter(models.Accionista.periodo == periodo_actual).delete(synchronize_session=False)
             db.commit()
             current_sum_db = 0.0
             existing_nums = set()
@@ -662,6 +734,10 @@ async def importar_accionistas(
             try:
                 num_acc = row.get('numero_accionista')
                 num_doc = row.get('num_doc')
+                if num_doc and not pd.isna(num_doc):
+                    num_doc = str(num_doc).strip().split('.')[0]
+                    if num_doc.isdigit() and len(num_doc) < 10:
+                        num_doc = num_doc.zfill(10)
 
                 # Intentar buscar al accionista por número de accionista o por documento (el que venga)
                 accionista_obj = None
@@ -735,6 +811,8 @@ async def importar_accionistas(
                     
                     if tipo_v:
                         v_doc = str(row.get('vinculo_doc', '')).strip().split('.')[0] if not pd.isna(row.get('vinculo_doc')) else None
+                        if v_doc and v_doc.isdigit() and len(v_doc) < 10:
+                            v_doc = v_doc.zfill(10)
                         grupos_vinculo = (tipo_v.grupo or "").split(',')
                         
                         if "representante" in grupos_vinculo:
@@ -833,9 +911,16 @@ def limpiar_accionistas(
     config = db.query(models.ParametrosAsamblea).first()
     periodo_actual = config.periodo_activo if config else "2025"
     
-    # Eliminar accionistas (Cascada borrará representantes, asistencias, relacionados)
+    # Eliminar hijos preventivamente para evitar violación de llave foránea
     try:
-        db.query(models.Accionista).filter(models.Accionista.periodo == periodo_actual).delete()
+        accionista_ids = db.query(models.Accionista.id).filter(models.Accionista.periodo == periodo_actual).subquery()
+        db.query(models.Voto).filter(models.Voto.accionista_id.in_(accionista_ids)).delete(synchronize_session=False)
+        db.query(models.PersonaRelacionada).filter(models.PersonaRelacionada.accionista_id.in_(accionista_ids)).delete(synchronize_session=False)
+        db.query(models.Representante).filter(models.Representante.accionista_id.in_(accionista_ids)).delete(synchronize_session=False)
+        db.query(models.Asistencia).filter(models.Asistencia.accionista_id.in_(accionista_ids)).delete(synchronize_session=False)
+        
+        # Eliminar accionistas
+        db.query(models.Accionista).filter(models.Accionista.periodo == periodo_actual).delete(synchronize_session=False)
         
         db.add(models.Log(
             nivel="WARNING",

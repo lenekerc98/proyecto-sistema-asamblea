@@ -10,6 +10,7 @@ class ParametrosAsamblea(Base):
     
     # --- Datos de la Asamblea ---
     nombre_evento = Column(String(200), default="Asamblea General 2026")
+    nombre_empresa = Column(String(200), default="LANDUNI S.A.")
     periodo_activo = Column(String(10), default="2025") # Periodo global actual
     limite_registro_asistencia = Column(DateTime, nullable=True) 
     porcentaje_minimo_inicio = Column(Float, default=40.0)
@@ -24,6 +25,10 @@ class ParametrosAsamblea(Base):
     modo_entorno = Column(String(20), default="produccion") # 'produccion' o 'prueba'
     notificar_inicio_asamblea = Column(Boolean, default=False) # Notificar a usuarios al iniciar asamblea
     tipo_votacion_permitida = Column(String(20), default="hibrido") # 'hibrido', 'telefono', 'papel'
+    
+    # --- Plantillas de Notificación (Nuevas) ---
+    asunto_inicio_asamblea = Column(Text, default="La Asamblea ha Iniciado")
+    cuerpo_inicio_asamblea = Column(Text, nullable=True)
     
     # --- Configuración Email (Global) ---
     firma_email = Column(Text, nullable=True) # Firma por defecto para el sistema
@@ -110,10 +115,10 @@ class Accionista(Base):
     __tablename__ = "accionistas"
     id = Column(Integer, primary_key=True, index=True)
     periodo = Column(String(10), index=True, nullable=False) # ej. "2025"
-    numero_accionista = Column(Integer, nullable=False)
+    numero_accionista = Column(Integer, index=True, nullable=False)
     nombre_titular = Column(String(500), nullable=False)
     tipo_doc = Column(String(50), nullable=False, default="c")
-    num_doc = Column(String(250), unique=True)
+    num_doc = Column(String(250), unique=True, index=True)
     correo = Column(String(255), nullable=True)
     telefono = Column(String(50), nullable=True)
     total_acciones = Column(Integer, nullable=False)
@@ -172,7 +177,7 @@ class Asistencia(Base):
     fuera_de_quorum = Column(Boolean, default=False) # Si llegó después de la hora límite
     
     # --- Datos de la persona que asiste físicamente ---
-    asistente_identificacion = Column(String(50), nullable=True) # Cédula del que votará
+    asistente_identificacion = Column(String(50), index=True, nullable=True) # Cédula del que votará
     asistente_nombre = Column(String(200), nullable=True) # Nombre del que votará
     es_titular = Column(Boolean, default=True) # True si el accionista es quien asiste
     

@@ -1,0 +1,216 @@
+﻿
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\App.tsx
+  67:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  67:29  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  86:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\components\Admin\ShareholderFormModal.tsx
+  88:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\components\Auth\CreatePasswordForm.tsx
+  41:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\components\Auth\LoginForm.tsx
+   8:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  38:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\components\Auth\RecoveryForm.tsx
+  38:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  53:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\components\Auth\RegisterForm.tsx
+    9:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   42:48  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   55:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  155:48  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\components\Login\Login.tsx
+  21:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\components\layout\Sidebar.tsx
+   14:11  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   32:29  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  131:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  186:70  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\context\ThemeContext.tsx
+  39:14  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\accionista\Votacion_App_Page.tsx
+   19:58  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  105:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  160:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\Accionistas_Page.tsx
+  131:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  182:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\Asistencia_Page.tsx
+   53:8   warning  React Hook useEffect has a missing dependency: 'cargarDatos'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   84:30  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  101:16  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  101:24  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  109:25  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  127:18  error    'error' is defined but never used                                                                               @typescript-eslint/no-unused-vars
+  179:29  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  413:64  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  439:81  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\Consultas_Page.tsx
+  28:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  37:73  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\Database_Page.tsx
+  84:29  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\EmailMasivo_Page.tsx
+   22:56  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+   31:44  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+   54:8   warning  React Hook useEffect has a missing dependency: 'cargarConteo'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  121:29  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\EmailPlantillas_Page.tsx
+  132:22  error  'error' is defined but never used  @typescript-eslint/no-unused-vars
+  157:18  error  'error' is defined but never used  @typescript-eslint/no-unused-vars
+  217:18  error  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\Familiares_Page.tsx
+  103:75   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  134:22   error  'error' is defined but never used         @typescript-eslint/no-unused-vars
+  146:67   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  229:25   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  389:56   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  408:67   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  410:67   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  410:138  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\Preguntas_Config_Page.tsx
+  105:22   error  Unexpected any. Specify a different type                               @typescript-eslint/no-explicit-any
+  118:25   error  Unexpected any. Specify a different type                               @typescript-eslint/no-explicit-any
+  207:35   error  Unexpected any. Specify a different type                               @typescript-eslint/no-explicit-any
+  293:25   error  Unexpected any. Specify a different type                               @typescript-eslint/no-explicit-any
+  497:45   error  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  507:67   error  Unexpected any. Specify a different type                               @typescript-eslint/no-explicit-any
+  507:145  error  Unexpected any. Specify a different type                               @typescript-eslint/no-explicit-any
+  530:67   error  Unexpected any. Specify a different type                               @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\ProyeccionControl_Page.tsx
+  22:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\ProyeccionControl_Page.tsx:22:9
+  20 |
+  21 |     useEffect(() => {
+> 22 |         cargarConfig();
+     |         ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  23 |     }, []);
+  24 |
+  25 |     const handleCambiarVista = async (vista: string) => {  react-hooks/set-state-in-effect
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\Proyector_Page.tsx
+  15:13  error    'start' is never reassigned. Use 'const' instead                                                                 prefer-const
+  31:8   warning  React Hook useEffect has a missing dependency: 'displayValue'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\Quorum_Page.tsx
+  83:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\Roles_Page.tsx
+   43:8   warning  React Hook useEffect has a missing dependency: 'cargarDatos'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   56:23  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+   67:17  error    'finalizedPerms' is never reassigned. Use 'const' instead                                                       prefer-const
+   71:42  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+   94:23  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  125:23  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  184:23  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  214:23  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  268:87  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  371:88  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\SystemLogs_Page.tsx
+  46:32  error  '_id' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\TiposVinculo_Page.tsx
+   77:29  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   96:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  110:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\Votaciones_Page.tsx
+   49:36  error    Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+   50:58  error    Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  108:8   warning  React Hook useEffect has a missing dependency: 'cargarDatosIniciales'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  297:66  error    Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  297:76  error    Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  329:29  error    Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  518:67  error    Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  556:80  error    Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\parametros_email.tsx
+  34:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  61:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  92:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\parametros_generales.tsx
+   73:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  106:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  161:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  197:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  240:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\admin\usuarios_gestion_admin.tsx
+  18:12  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  22:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  26:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  33:54  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  72:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  87:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\all\CreatePassword_Page.tsx
+  48:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\all\Dashboard.tsx
+   6:11  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  15:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\all\Login_Page.tsx
+  9:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\pages\all\MiPerfil_Page.tsx
+   89:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  161:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\services\accionistas.service.ts
+  159:64   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  171:53   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  206:76   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  215:107  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  262:78   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  267:140  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\services\auth.service.ts
+  23:50  error  '_remember' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  54:30  error  Unexpected any. Specify a different type        @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\services\config.service.ts
+  58:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\services\logs.service.ts
+  26:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  33:23  error  '_id' is defined but never used           @typescript-eslint/no-unused-vars
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\services\user.service.ts
+  26:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  42:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\LNCZ\Proyecto-asamblea-2026\Frontend\src\services\votaciones.service.ts
+  82:49   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  92:53   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  97:131  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+Ô£û 121 problems (116 errors, 5 warnings)
+  2 errors and 0 warnings potentially fixable with the `--fix` option.
+

@@ -127,11 +127,18 @@ class PersonaRelacionadaBase(BaseModel):
     def validar_documento(cls, v, info):
         if not v:
             return v
+        v = str(v).strip()
         tipo = info.data.get('tipo_doc', 'Cedula')
-        if tipo == "Cedula" and (not v.isdigit() or len(v) != 10):
-            raise ValueError('La Cédula debe tener exactamente 10 dígitos numéricos')
-        if tipo == "RUC" and (not v.isdigit() or len(v) != 13):
-            raise ValueError('El RUC debe tener exactamente 13 dígitos numéricos')
+        if tipo.lower() == "cedula" or tipo.lower() == "c":
+            if v.isdigit() and len(v) < 10:
+                v = v.zfill(10)
+            if not v.isdigit() or len(v) != 10:
+                raise ValueError('La Cédula debe tener exactamente 10 dígitos numéricos')
+        if tipo.lower() == "ruc" or tipo.lower() == "r":
+            if v.isdigit() and len(v) < 13:
+                v = v.zfill(13)
+            if not v.isdigit() or len(v) != 13:
+                raise ValueError('El RUC debe tener exactamente 13 dígitos numéricos')
         return v
 
 class PersonaRelacionadaCreate(PersonaRelacionadaBase):
@@ -172,11 +179,18 @@ class AccionistaBase(BaseModel):
     def validar_documento(cls, v, info):
         if not v:
             return v
+        v = str(v).strip()
         tipo = info.data.get('tipo_doc', 'Cedula')
-        if tipo == "Cedula" and (not v.isdigit() or len(v) != 10):
-            raise ValueError('La Cédula debe tener exactamente 10 dígitos numéricos')
-        if tipo == "RUC" and (not v.isdigit() or len(v) != 13):
-            raise ValueError('El RUC debe tener exactamente 13 dígitos numéricos')
+        if tipo.lower() == "cedula" or tipo.lower() == "c":
+            if v.isdigit() and len(v) < 10:
+                v = v.zfill(10)
+            if not v.isdigit() or len(v) != 10:
+                raise ValueError('La Cédula debe tener exactamente 10 dígitos numéricos')
+        if tipo.lower() == "ruc" or tipo.lower() == "r":
+            if v.isdigit() and len(v) < 13:
+                v = v.zfill(13)
+            if not v.isdigit() or len(v) != 13:
+                raise ValueError('El RUC debe tener exactamente 13 dígitos numéricos')
         return v
 
 class AccionistaCreate(AccionistaBase):
@@ -316,6 +330,11 @@ class AsistenciaCreate(BaseModel):
     es_titular: bool = True
     observaciones: Optional[str] = None
 
+class AsistenteFisicoUpdate(BaseModel):
+    old_identificacion: str
+    new_identificacion: str
+    new_nombre: str
+
 # --- NUEVOS ESQUEMAS PARA VOTACIÓN MÓVIL ---
 
 class VotoMovilRequest(BaseModel):
@@ -331,6 +350,7 @@ class VotoMovilResponse(BaseModel):
 # --- ESQUEMAS DE PARAMETRIZACIÓN ---
 class ParametrosAsambleaBase(BaseModel):
     nombre_evento: str = "Asamblea General 2026"
+    nombre_empresa: str = "LANDUNI S.A."
     periodo_activo: str = "2025"
     limite_registro_asistencia: Optional[datetime] = None
     porcentaje_minimo_inicio: float = 40.0
@@ -345,10 +365,14 @@ class ParametrosAsambleaBase(BaseModel):
     modo_entorno: str = "produccion"
     notificar_inicio_asamblea: bool = False
     tipo_votacion_permitida: str = "hibrido"
+    # --- Plantillas de Notificación (Nuevas) ---
+    asunto_inicio_asamblea: Optional[str] = "La Asamblea ha Iniciado"
+    cuerpo_inicio_asamblea: Optional[str] = None
     firma_email: Optional[str] = None
 
 class ParametrosAsambleaUpdate(BaseModel):
     nombre_evento: Optional[str] = None
+    nombre_empresa: Optional[str] = None
     limite_registro_asistencia: Optional[datetime] = None
     porcentaje_minimo_inicio: Optional[float] = None
     asamblea_iniciada: Optional[bool] = None
@@ -362,6 +386,8 @@ class ParametrosAsambleaUpdate(BaseModel):
     modo_entorno: Optional[str] = None
     notificar_inicio_asamblea: Optional[bool] = None
     tipo_votacion_permitida: Optional[str] = None
+    asunto_inicio_asamblea: Optional[str] = None
+    cuerpo_inicio_asamblea: Optional[str] = None
     firma_email: Optional[str] = None
 
 class EmailPlantillaBase(BaseModel):
