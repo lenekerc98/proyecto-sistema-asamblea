@@ -33,7 +33,27 @@ Plataforma corporativa **Full-Stack** desarrollada para automatizar de principio
 
 ---
 
-## 🏗️ Arquitectura del Repositorio
+## 🏗️ Diagrama de Arquitectura del Sistema
+
+```mermaid
+flowchart TD
+    subgraph Clients["Clientes Web en Sala y Móvil"]
+        ADM["Panel Admin / Mesa Directiva"]
+        ACC["App Móvil Accionista (Votacion_App)"]
+        PROY["Pantalla Gigante Auditorio (Proyector)"]
+    end
+    ADM -->|"REST / Tiempo Real"| API["FastAPI Backend + SQLAlchemy 2"]
+    ACC -->|"Voto Ponderado + JWT"| API
+    PROY -->|"Estado de Quórum y Resultados"| API
+    subgraph Services["Módulos del Servidor"]
+        API --> QUO["Motor de Quórum y Escrutinio"]
+        API --> DOC["Generador PDF / Excel + Firma pyHanko"]
+        API --> MAIL["Motor de Envíos Masivos HTML"]
+        API --> LOG["Auditoría RBAC y Logs"]
+    end
+    QUO --> DB[("PostgreSQL")]
+    LOG --> DB
+```
 
 ```text
 proyecto-sistema-asamblea/
